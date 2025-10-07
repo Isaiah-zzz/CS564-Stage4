@@ -1,7 +1,12 @@
 #include "heapfile.h"
 #include "error.h"
 
-// routine to create a heapfile
+/**
+ * Start a new heap file with a empty page and a file header page allocated
+ *
+ * @param fileName The file name of the heap file
+ * @return A status code indicating the success or failure of the operation.
+ */
 const Status createHeapFile(const string fileName)
 {
     File *file;
@@ -461,7 +466,13 @@ InsertFileScan::~InsertFileScan()
     }
 }
 
-// Insert a record into the file
+/**
+ * // Insert a record into the file
+ *
+ * @param rec the record to be added
+ * @param outRid use to return the RID of the inserted record
+ * @return A status code indicating the success or failure of the operation.
+ */
 const Status InsertFileScan::insertRecord(const Record &rec, RID &outRid)
 {
     Page *newPage;
